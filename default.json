@@ -881,6 +881,23 @@
       }
     },
     {
+      "description": "Repository URL for couchdb.",
+      "matchManagers": [
+        "helmv3",
+        "argocd",
+        "flux"
+      ],
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchJsonata": [
+        "depName = 'couchdb' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://apache.github.io/couchdb-helm']) > 0"
+      ],
+      "prBodyDefinitions": {
+        "stageproofRegistry": "https://apache.github.io/couchdb-helm"
+      }
+    },
+    {
       "description": "Repository URL for crossplane.",
       "matchManagers": [
         "helmv3",
@@ -1082,23 +1099,6 @@
       ],
       "prBodyDefinitions": {
         "stageproofRegistry": "https://douban.github.io/charts"
-      }
-    },
-    {
-      "description": "Repository URL for docker-registry.",
-      "matchManagers": [
-        "helmv3",
-        "argocd",
-        "flux"
-      ],
-      "matchDatasources": [
-        "helm"
-      ],
-      "matchJsonata": [
-        "depName = 'docker-registry' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://helm.twun.io']) > 0"
-      ],
-      "prBodyDefinitions": {
-        "stageproofRegistry": "https://helm.twun.io"
       }
     },
     {
@@ -1799,6 +1799,23 @@
       }
     },
     {
+      "description": "Repository URL for k6-operator.",
+      "matchManagers": [
+        "helmv3",
+        "argocd",
+        "flux"
+      ],
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchJsonata": [
+        "depName = 'k6-operator' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://grafana.github.io/helm-charts']) > 0"
+      ],
+      "prBodyDefinitions": {
+        "stageproofRegistry": "https://grafana.github.io/helm-charts"
+      }
+    },
+    {
       "description": "Repository URL for k8s-monitoring.",
       "matchManagers": [
         "helmv3",
@@ -1935,6 +1952,23 @@
       }
     },
     {
+      "description": "Repository URL for kiali-server.",
+      "matchManagers": [
+        "helmv3",
+        "argocd",
+        "flux"
+      ],
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchJsonata": [
+        "depName = 'kiali-server' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://kiali.org/helm-charts']) > 0"
+      ],
+      "prBodyDefinitions": {
+        "stageproofRegistry": "https://kiali.org/helm-charts"
+      }
+    },
+    {
       "description": "Repository URL for kibana.",
       "matchManagers": [
         "helmv3",
@@ -2034,23 +2068,6 @@
       ],
       "prBodyDefinitions": {
         "stageproofRegistry": "https://charts.appscode.com/stable"
-      }
-    },
-    {
-      "description": "Repository URL for kubernetes-dashboard.",
-      "matchManagers": [
-        "helmv3",
-        "argocd",
-        "flux"
-      ],
-      "matchDatasources": [
-        "helm"
-      ],
-      "matchJsonata": [
-        "depName = 'kubernetes-dashboard' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://kubernetes.github.io/dashboard']) > 0"
-      ],
-      "prBodyDefinitions": {
-        "stageproofRegistry": "https://kubernetes.github.io/dashboard"
       }
     },
     {
@@ -2581,7 +2598,7 @@
       }
     },
     {
-      "description": "Repository URL for minio at https://charts.min.io.",
+      "description": "Repository URL for minio.",
       "matchManagers": [
         "helmv3",
         "argocd",
@@ -2595,23 +2612,6 @@
       ],
       "prBodyDefinitions": {
         "stageproofRegistry": "https://charts.min.io"
-      }
-    },
-    {
-      "description": "Repository URL for minio at https://helm.min.io.",
-      "matchManagers": [
-        "helmv3",
-        "argocd",
-        "flux"
-      ],
-      "matchDatasources": [
-        "helm"
-      ],
-      "matchJsonata": [
-        "depName = 'minio' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://helm.min.io']) > 0"
-      ],
-      "prBodyDefinitions": {
-        "stageproofRegistry": "https://helm.min.io"
       }
     },
     {
@@ -2646,40 +2646,6 @@
       ],
       "prBodyDefinitions": {
         "stageproofRegistry": "https://cowboysysop.github.io/charts"
-      }
-    },
-    {
-      "description": "Repository URL for mysql.",
-      "matchManagers": [
-        "helmv3",
-        "argocd",
-        "flux"
-      ],
-      "matchDatasources": [
-        "helm"
-      ],
-      "matchJsonata": [
-        "depName = 'mysql' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://helm.wso2.com']) > 0"
-      ],
-      "prBodyDefinitions": {
-        "stageproofRegistry": "https://helm.wso2.com"
-      }
-    },
-    {
-      "description": "Repository URL for mysql-operator.",
-      "matchManagers": [
-        "helmv3",
-        "argocd",
-        "flux"
-      ],
-      "matchDatasources": [
-        "helm"
-      ],
-      "matchJsonata": [
-        "depName = 'mysql-operator' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://mysql.github.io/mysql-operator']) > 0"
-      ],
-      "prBodyDefinitions": {
-        "stageproofRegistry": "https://mysql.github.io/mysql-operator"
       }
     },
     {
@@ -3703,6 +3669,23 @@
       }
     },
     {
+      "description": "Repository URL for rabbitmq.",
+      "matchManagers": [
+        "helmv3",
+        "argocd",
+        "flux"
+      ],
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchJsonata": [
+        "depName = 'rabbitmq' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://groundhog2k.github.io/helm-charts']) > 0"
+      ],
+      "prBodyDefinitions": {
+        "stageproofRegistry": "https://groundhog2k.github.io/helm-charts"
+      }
+    },
+    {
       "description": "Repository URL for rancher at https://releases.rancher.com/server-charts/latest.",
       "matchManagers": [
         "helmv3",
@@ -3904,23 +3887,6 @@
       ],
       "prBodyDefinitions": {
         "stageproofRegistry": "https://charts.rustfs.com"
-      }
-    },
-    {
-      "description": "Repository URL for sealed-secrets.",
-      "matchManagers": [
-        "helmv3",
-        "argocd",
-        "flux"
-      ],
-      "matchDatasources": [
-        "helm"
-      ],
-      "matchJsonata": [
-        "depName = 'sealed-secrets' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://bitnami-labs.github.io/sealed-secrets']) > 0"
-      ],
-      "prBodyDefinitions": {
-        "stageproofRegistry": "https://bitnami-labs.github.io/sealed-secrets"
       }
     },
     {
@@ -4159,6 +4125,23 @@
       ],
       "prBodyDefinitions": {
         "stageproofRegistry": "https://sumologic.github.io/sumologic-kubernetes-collection"
+      }
+    },
+    {
+      "description": "Repository URL for telegraf.",
+      "matchManagers": [
+        "helmv3",
+        "argocd",
+        "flux"
+      ],
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchJsonata": [
+        "depName = 'telegraf' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://helm.influxdata.com']) > 0"
+      ],
+      "prBodyDefinitions": {
+        "stageproofRegistry": "https://helm.influxdata.com"
       }
     },
     {
@@ -4516,6 +4499,23 @@
       ],
       "prBodyDefinitions": {
         "stageproofRegistry": "https://helm.vector.dev"
+      }
+    },
+    {
+      "description": "Repository URL for vela-core.",
+      "matchManagers": [
+        "helmv3",
+        "argocd",
+        "flux"
+      ],
+      "matchDatasources": [
+        "helm"
+      ],
+      "matchJsonata": [
+        "depName = 'vela-core' and $count(registryUrls[$replace($, /\\/+$/, '') = 'https://kubevela.github.io/charts']) > 0"
+      ],
+      "prBodyDefinitions": {
+        "stageproofRegistry": "https://kubevela.github.io/charts"
       }
     },
     {
